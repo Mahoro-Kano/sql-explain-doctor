@@ -1,0 +1,25 @@
+                                                       QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=98432.10..98440.20 rows=3200 width=48) (actual time=3120.441..3131.002 rows=98211 loops=1)
+   Sort Key: o.created_at DESC
+   Sort Method: external merge  Disk: 11264kB
+   Buffers: shared hit=812 read=64520, temp read=1408 written=1416
+   ->  Hash Join  (cost=4210.00..98240.55 rows=3200 width=48) (actual time=210.332..2980.117 rows=98211 loops=1)
+         Hash Cond: (o.customer_id = c.id)
+         Buffers: shared hit=812 read=64520
+         ->  Seq Scan on orders o  (cost=0.00..88210.00 rows=1200 width=32) (actual time=0.031..2410.552 rows=98211 loops=1)
+               Filter: ((status = 'refunded'::text) AND (created_at >= '2025-01-01 00:00:00'::timestamp))
+               Rows Removed by Filter: 1901789
+               Buffers: shared hit=410 read=63210
+         ->  Hash  (cost=3120.00..3120.00 rows=87200 width=20) (actual time=205.110..205.111 rows=87200 loops=1)
+               Buckets: 131072  Batches: 2  Memory Usage: 3210kB
+               Buffers: shared hit=402 read=1310, temp written=512
+               ->  Seq Scan on customers c  (cost=0.00..3120.00 rows=87200 width=20) (actual time=0.015..120.443 rows=87200 loops=1)
+                     Filter: (country = 'US'::text)
+                     Rows Removed by Filter: 62800
+                     Buffers: shared hit=402 read=1310
+ Planning:
+   Buffers: shared hit=120
+ Planning Time: 0.523 ms
+ Execution Time: 3145.882 ms
+(22 rows)

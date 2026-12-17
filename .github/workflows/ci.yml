@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        run: PYTHONPATH=src python -W error -m unittest discover -s tests -v
+      - name: CLI smoke test on examples
+        run: |
+          for f in examples/*; do
+            for fmt in text markdown json; do
+              echo "== $f ($fmt)"
+              PYTHONPATH=src python -m sql_explain_doctor --format "$fmt" --no-color "$f" > /tmp/out.txt
+            done
+            PYTHONPATH=src python -m sql_explain_doctor --format json "$f" | python -m json.tool > /dev/null
+          done
+          cat examples/pg_explain_analyze.txt | PYTHONPATH=src python -m sql_explain_doctor - --format json | python -m json.tool > /dev/null
+          PYTHONPATH=src python -m sql_explain_doctor --version
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and install wheel
+        run: |
+          python -m pip install build
+          python -m build
+          python -m pip install dist/*.whl
+      - name: Run installed console script
+        run: |
+          cd /tmp
+          sql-explain-doctor --version
+          sql-explain-doctor --format json "$GITHUB_WORKSPACE/examples/mysql_explain.json" | python -m json.tool > /dev/null

@@ -1,0 +1,19 @@
+/usr/sbin/mysqld, Version: 8.0.36 (MySQL Community Server - GPL). started with:
+Tcp port: 3306  Unix socket: /var/run/mysqld/mysqld.sock
+Time                 Id Command    Argument
+# Time: 2026-03-02T09:14:23.512344Z
+# User@Host: app[app] @  [10.0.0.12]  Id:    42
+# Query_time: 6.482113  Lock_time: 0.000212 Rows_sent: 25  Rows_examined: 1985445
+SET timestamp=1772442863;
+SELECT * FROM orders WHERE status = 'refunded' AND note LIKE '%urgent%' ORDER BY created_at DESC LIMIT 25;
+# Time: 2026-03-02T09:15:01.102938Z
+# User@Host: app[app] @  [10.0.0.12]  Id:    43
+# Query_time: 1.204551  Lock_time: 0.950112 Rows_sent: 0  Rows_examined: 1200
+use shop;
+SET timestamp=1772442901;
+UPDATE inventory SET stock = stock - 1 WHERE sku = 'ABC-123';
+# Time: 2026-03-02T09:17:45.004411Z
+# User@Host: report[report] @  [10.0.0.20]  Id:    57
+# Query_time: 0.352100  Lock_time: 0.000090 Rows_sent: 120  Rows_examined: 540
+SET timestamp=1772443065;
+SELECT id, total FROM orders WHERE customer_id = 4711 ORDER BY id DESC LIMIT 120;

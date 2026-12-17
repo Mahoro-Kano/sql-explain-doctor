@@ -1,0 +1,5 @@
+2026-03-02 09:14:23.512 UTC [2311] app@shop LOG:  duration: 6482.113 ms  statement: SELECT * FROM orders WHERE status = 'refunded' AND note LIKE '%urgent%' ORDER BY created_at DESC LIMIT 25;
+2026-03-02 09:15:01.102 UTC [2312] app@shop LOG:  duration: 1204.551 ms  execute <unnamed>: SELECT * FROM customers
+	WHERE lower(email) = 'alice@example.com'
+2026-03-02 09:17:45.004 UTC [2315] report@shop LOG:  duration: 352.100 ms  statement: SELECT id, total FROM orders WHERE customer_id = $1 ORDER BY id DESC LIMIT 120
+2026-03-02 09:20:10.771 UTC [2320] report@shop LOG:  duration: 32150.900 ms  statement: SELECT o.id, c.name FROM orders o, customers c WHERE c.id = o.customer_id AND o.created_at >= '2025-01-01' AND c.country = 'DE' ORDER BY o.total DESC OFFSET 50000 LIMIT 50

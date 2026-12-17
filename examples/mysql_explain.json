@@ -1,0 +1,60 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "412355.80"
+    },
+    "ordering_operation": {
+      "using_filesort": true,
+      "grouping_operation": {
+        "using_temporary_table": true,
+        "using_filesort": false,
+        "nested_loop": [
+          {
+            "table": {
+              "table_name": "orders",
+              "access_type": "ALL",
+              "possible_keys": [
+                "idx_orders_customer"
+              ],
+              "rows_examined_per_scan": 1985420,
+              "rows_produced_per_join": 19854,
+              "filtered": "1.00",
+              "cost_info": {
+                "read_cost": "213847.60",
+                "eval_cost": "1985.42",
+                "prefix_cost": "215833.02",
+                "data_read_per_join": "9M"
+              },
+              "used_columns": [
+                "id",
+                "customer_id",
+                "status",
+                "created_at",
+                "total"
+              ],
+              "attached_condition": "((`shop`.`orders`.`status` = 'refunded') and (`shop`.`orders`.`created_at` >= TIMESTAMP'2025-01-01 00:00:00'))"
+            }
+          },
+          {
+            "table": {
+              "table_name": "customers",
+              "access_type": "ALL",
+              "rows_examined_per_scan": 150000,
+              "rows_produced_per_join": 148905000,
+              "filtered": "10.00",
+              "using_join_buffer": "hash join",
+              "cost_info": {
+                "read_cost": "1200.00",
+                "eval_cost": "14890.50",
+                "prefix_cost": "412355.80",
+                "data_read_per_join": "12M"
+              },
+              "attached_condition": "((`shop`.`customers`.`country` = 'DE') and (`shop`.`customers`.`id` = `shop`.`orders`.`customer_id`))"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
