@@ -5,7 +5,7 @@ Thanks for your interest in contributing!
 ## Development setup
 
 ```bash
-git clone https://github.com/your-org/sql-explain-doctor.git
+git clone https://github.com/Mahoro-Kano/sql-explain-doctor.git
 cd sql-explain-doctor
 python3 -m venv .venv && . .venv/bin/activate   # optional
 PYTHONPATH=src python3 -m sql_explain_doctor --help

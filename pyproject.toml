@@ -35,9 +35,9 @@ dev = ["build", "twine"]
 sql-explain-doctor = "sql_explain_doctor.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/your-org/sql-explain-doctor"
-Issues = "https://github.com/your-org/sql-explain-doctor/issues"
-Changelog = "https://github.com/your-org/sql-explain-doctor/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/Mahoro-Kano/sql-explain-doctor"
+Issues = "https://github.com/Mahoro-Kano/sql-explain-doctor/issues"
+Changelog = "https://github.com/Mahoro-Kano/sql-explain-doctor/blob/main/CHANGELOG.md"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
